@@ -3,256 +3,350 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Secure Programming e-Portfolio</title>
+<title>EduCampus Secure Programming e-Portfolio</title>
 <style>
-  :root {
-    --primary: #1e3a8a;
-    --accent: #0ea5e9;
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5e7eb;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  nav { position: sticky; top: 0; z-index: 100; background: rgba(30,58,138,0.97); backdrop-filter: blur(8px); padding: 0.75rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; max-width: 1100px; margin: 0 auto; }
-  nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
-  nav a:hover { background: rgba(255,255,255,0.15); }
-  header.hero { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; padding: 4rem 1.5rem 3rem; text-align: center; }
-  header.hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-  header.hero p { opacity: 0.95; max-width: 700px; margin: 0.5rem auto; }
-  .hero-meta { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1.5rem; font-size: 0.9rem; }
-  .hero-meta span { background: rgba(255,255,255,0.2); padding: 0.4rem 0.9rem; border-radius: 20px; }
-  section { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
-  section h2 { font-size: 1.8rem; color: var(--primary); border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 0.4rem; margin-bottom: 1.5rem; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-  .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
-  .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; margin: 0.75rem 0; background: #000; }
-  .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-  .btn { display: inline-block; background: var(--primary); color: #fff; padding: 0.5rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
-  .btn:hover { background: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
-  .member { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; text-align: center; }
-  .member h4 { color: var(--primary); margin-bottom: 0.25rem; }
-  .member p { font-size: 0.85rem; color: var(--muted); }
-  .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-  .skill-tag { background: #e0f2fe; color: var(--primary); padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
-  footer { background: var(--primary); color: #fff; text-align: center; padding: 1.5rem 1rem; margin-top: 2rem; font-size: 0.9rem; }
-  @media (max-width: 600px) {
-    header.hero h1 { font-size: 1.6rem; }
-    section { padding: 2rem 1rem; }
-  }
+:root {
+  --primary:#1e3a8a; --accent:#0ea5e9; --bg:#f8fafc; --card:#fff;
+  --text:#1f2937; --muted:#64748b; --border:#e2e8f0; --soft:#eff6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+nav{position:sticky;top:0;z-index:10;background:rgba(30,58,138,.97);padding:13px 18px}
+nav ul{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;list-style:none}
+nav a{color:#fff;text-decoration:none;font-size:.93rem;font-weight:600}
+nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;text-align:center;padding:58px 20px 42px}
+.hero h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
+.hero p{max-width:850px;margin:8px auto}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.meta span{background:#ffffff25;padding:6px 13px;border-radius:20px;font-size:.9rem}
+section{max-width:1120px;margin:auto;padding:42px 22px}
+h2{color:var(--primary);font-size:1.75rem;border-bottom:3px solid var(--accent);display:inline-block;margin-bottom:22px;padding-bottom:5px}
+h3{color:var(--primary);margin-bottom:10px}
+h4{color:var(--primary);margin-bottom:5px}
+p{margin:7px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:21px;margin:0 0 18px;box-shadow:0 2px 7px #0f172a0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:17px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:25px}
+.member{text-align:center;background:#fff;color:var(--text);border-radius:10px;padding:15px;border:1px solid #ffffff70}
+.member p{font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;background:#e0f2fe;color:#1e3a8a;padding:4px 10px;border-radius:20px;font-size:.82rem;margin:3px}
+.note{background:var(--soft);border-left:4px solid var(--accent);padding:12px 15px;border-radius:5px;margin:12px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}
+th{background:#eff6ff;color:var(--primary)}
+.btn{display:inline-block;background:var(--primary);color:#fff;padding:8px 13px;border-radius:6px;text-decoration:none;margin:8px 6px 0 0;font-size:.9rem}
+.btn:hover{background:var(--accent)}
+.placeholder{color:#9a3412;font-weight:600}
+.small{font-size:.88rem;color:var(--muted)}
+.video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin:12px 0;background:#000}
+.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+footer{background:var(--primary);color:#fff;text-align:center;padding:22px}
+@media(max-width:600px){section{padding:30px 15px}table{display:block;overflow-x:auto}}
 </style>
 </head>
 <body>
-
 <nav aria-label="Main navigation">
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#labs">Labs</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#reflection">Reflection</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#resources">Resources</a></li>
-  </ul>
+<ul>
+<li><a href="#home">Home</a></li><li><a href="#overview">Project</a></li>
+<li><a href="#team">Team</a></li><li><a href="#flaws">Flaws & Fixes</a></li>
+<li><a href="#testing">Test Cases</a></li><li><a href="#sast">SAST</a></li>
+<li><a href="#reflection">Reflection</a></li><li><a href="#skills">Skills</a></li>
+<li><a href="#resources">Resources</a></li>
+</ul>
 </nav>
 
 <header class="hero" id="home">
-  <h1>Secure Programming e-Portfolio</h1>
-  <p>Aplikasi Android EduCampus yang mengenal pasti dan membaiki kelemahan keselamatan dalam sistem log masuk, penyimpanan data, dan pangkalan data. Projek ini mendokumentasikan vulnerability serta fix yang dilaksanakan oleh pasukan.</p>
-  <div class="hero-meta">
-    <span>Programme: [ISI PROGRAMME]</span>
-    <span>Instructor: [ISI NAMA INSTRUCTOR]</span>
-  </div>
-
-  <div class="team-grid" style="margin-top:2rem;">
-    <div class="member"><h4>FATIN NUR AISYAH BINTI ABDUL JALIL</h4><p>A209250</p><p>[Role]</p></div>
-    <div class="member"><h4>NURAIN SYAFIYAH BINTI AHMAD SHAHIMI</h4><p>A210042</p><p>[Role]</p></div>
-    <div class="member"><h4>NURUL KHADIJAH BINTI AZIZAN</h4><p>A209971</p><p>[Role]</p></div>
-    <div class="member"><h4>KHAIRUN YASMIN NABILA BINTI RAMLI</h4><p>A209532</p><p>[Role]</p></div>
-  </div>
+<h1>EduCampus Secure Programming e-Portfolio</h1>
+<p>A secure programming case study focused on identifying, demonstrating and mitigating common security vulnerabilities in an integrated student portal and grade roster application.</p>
+<div class="meta">
+<span>Course: TTTN3133 Secure Programming</span>
+<span>Semester: I 2026/2027</span>
+<span>Instructor: Ts. Dr. Nur Hanis Sabrina</span>
+<span>Institution: Universiti Kebangsaan Malaysia</span>
+</div>
+<div class="team" id="team">
+<div class="member"><h4>Khairun Yasmin Nabila binti Ramli</h4><p>A209532</p><p>Introduction, DFD, Trust Boundaries, STRIDE Threat Matrix &amp; Flaw 1 (Stored XSS)</p></div>
+<div class="member"><h4>Nurul Khadijah binti Azizan</h4><p>A209971</p><p>Flaw 2 (Session Fixation &amp; No Session Timeout) and Flaw 3 (File Upload &amp; Path Traversal)</p></div>
+<div class="member"><h4>Fatin Nur Aisyah binti Abdul Jalil</h4><p>A209250</p><p>Flaw 4 (Stack Trace Information Leakage &amp; Log Forging) and Flaw 5 (SQL Injection)</p></div>
+<div class="member"><h4>Nurain Syafiyah binti Ahmad Shahimi</h4><p>A210042</p><p>Flaw 6 (Hardcoded Database Password), SAST Audit using Semgrep, False Positive Analysis &amp; GitHub Repository Management</p></div>
+</div>
 </header>
 
-<section id="labs">
-  <h2>Labs &amp; Fixes</h2>
-  <div class="grid">
-
-    <article class="card">
-      <h3>Flaw 1 — [TAJUK]</h3>
-      <p>[Deskripsi ringkas]</p>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/PGBH4Xvks_0" title="Flaw 1 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection 2-3 ayat]</em></p>
-    </article>
-
-    <article class="card">
-      <h3>Flaw 2 — [TAJUK]</h3>
-      <p>[Deskripsi ringkas]</p>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/E9woiav4xrQ" title="Flaw 2 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection 2-3 ayat]</em></p>
-    </article>
-
-    <article class="card">
-      <h3>Flaw 3 — [TAJUK]</h3>
-      <p>[Deskripsi ringkas]</p>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/Oj-awAI72Ew" title="Flaw 3 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection 2-3 ayat]</em></p>
-    </article>
-
-    <article class="card">
-      <h3>Flaw 4 — [TAJUK]</h3>
-      <p>[Deskripsi ringkas]</p>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/ulAJNZxUjNQ" title="Flaw 4 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection 2-3 ayat]</em></p>
-    </article>
-
-    <article class="card">
-      <h3>Flaw 5 — [TAJUK]</h3>
-      <p>[Deskripsi ringkas]</p>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/VIDEO_ID_5" title="Flaw 5 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection 2-3 ayat]</em></p>
-    </article>
-
-    <article class="card">
-      <h3>Flaw 6 — [TAJUK]</h3>
-      <p>[Deskripsi ringkas]</p>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/EHwuf8jWa2A" title="Flaw 6 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection 2-3 ayat]</em></p>
-    </article>
-
-  </div>
+<section id="overview">
+<h2>Project Overview</h2>
+<div class="card">
+<h3>Project Title</h3>
+<p><strong>EduCampus – Integrated Student Portal &amp; Grade Roster Engine</strong></p>
+<h3 style="margin-top:15px">Project Scenario</h3>
+<p>EduCampus is a Java Servlet-based student portal and grade roster application. The application processes student-related information and grade records through web forms and communicates with a MySQL database. The project examines security weaknesses that may arise when user input, sessions, file uploads, application errors, database queries and credentials are not handled securely.</p>
+<h3 style="margin-top:15px">Problem Statement</h3>
+<p>Web applications that handle student information and academic records must protect data from unauthorized access, manipulation and exposure. Insecure coding practices can introduce vulnerabilities that affect the confidentiality, integrity and availability of the application and its data.</p>
+<h3 style="margin-top:15px">Project Objectives</h3>
+<ul>
+<li>Identify and explain six security vulnerabilities in the EduCampus application.</li>
+<li>Develop vulnerable and secure implementations to demonstrate the weaknesses and their mitigations.</li>
+<li>Conduct security testing to compare the behaviour of vulnerable and secure implementations.</li>
+<li>Perform Static Application Security Testing (SAST) using Semgrep and review the findings.</li>
+</ul>
+<h3 style="margin-top:15px">Technology and Environment</h3>
+<p>The application is implemented using Java Servlets and deployed on Apache Tomcat. MySQL is used as the database, with XAMPP used to manage the MySQL service during development and testing.</p>
+<div><span class="tag">Java</span><span class="tag">Java Servlets</span><span class="tag">Apache Tomcat</span><span class="tag">MySQL</span><span class="tag">XAMPP</span><span class="tag">Semgrep</span><span class="tag">GitHub</span></div>
+</div>
+<div class="card">
+<h3>Threat Modelling</h3>
+<p>The project uses a Data Flow Diagram (DFD), trust boundaries and the STRIDE threat modelling approach to identify potential threats affecting the application.</p>
+<ul>
+<li><strong>DFD:</strong> Represents the flow of information between users, the EduCampus application and the database.</li>
+<li><strong>Trust Boundaries:</strong> Identify where data crosses between different levels of trust, such as from the user’s browser to the application and from the application to the database.</li>
+<li><strong>STRIDE:</strong> Considers Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service and Elevation of Privilege.</li>
+</ul>
+<p class="small placeholder">Add the final DFD, trust boundary diagram and STRIDE threat matrix images here if they are required in the e-Portfolio.</p>
+</div>
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
+<section id="flaws">
+<h2>Vulnerabilities &amp; Security Fixes</h2>
+<p class="small">Each case contains a summary of the weakness, the secure coding approach applied, and a short video demonstration of the vulnerable and secure behaviour.</p>
+<div class="grid">
+<article class="card">
+<h3>Flaw 1 — Stored Cross-Site Scripting (XSS)</h3>
+<p><strong>Vulnerability:</strong> User-supplied content may be stored and later displayed to other users without appropriate output encoding. Malicious script content could then execute in a user's browser.</p>
+<p><strong>Security improvement:</strong> Apply context-appropriate output encoding before displaying untrusted data. Validate input where appropriate and avoid treating user input as trusted HTML.</p>
+<p><strong>Testing focus:</strong> Submit script-like input and verify that it is displayed as harmless text rather than executed.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/PGBH4Xvks_0" title="Flaw 1 demo" allowfullscreen loading="lazy"></iframe>
+</div>
+</article>
+<article class="card">
+<h3>Flaw 2 — Session Fixation &amp; No Session Timeout</h3>
+<p><strong>Vulnerability:</strong> Weak session management may allow an attacker to reuse or fix a victim's session identifier. Sessions that do not expire appropriately may remain usable longer than necessary.</p>
+<p><strong>Security improvement:</strong> Regenerate the session ID after authentication and implement session expiration controls, including idle and absolute timeout limits as defined in the project implementation.</p>
+<p><strong>Testing focus:</strong> Check session ID regeneration after login and verify that an expired session is rejected.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/E9woiav4xrQ" title="Flaw 2 demo" allowfullscreen loading="lazy"></iframe>
+</div>
+</article>
+<article class="card">
+<h3>Flaw 3 — Unrestricted File Upload &amp; Path Traversal</h3>
+<p><strong>Vulnerability:</strong> Insufficient file validation and unsafe file path handling may allow unwanted files to be uploaded or files to be stored/accessed outside the intended directory.</p>
+<p><strong>Security improvement:</strong> Validate file type and extension, generate a safe filename, and verify that the resolved upload path remains within the designated upload directory.</p>
+<p><strong>Testing focus:</strong> Attempt to upload an invalid file type and submit path traversal input. The secure implementation should reject unsafe requests.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/Oj-awAI72Ew" title="Flaw 3 demo" allowfullscreen loading="lazy"></iframe>
+</div>
+</article>
+<article class="card">
+<h3>Flaw 4 — Stack Trace Information Leakage &amp; Log Forging</h3>
+<p><strong>Vulnerability:</strong> Displaying detailed exception information can expose internal application details. Logging untrusted input without sanitization may allow newline characters to manipulate log entries.</p>
+<p><strong>Security improvement:</strong> Record technical exceptions in server-side logs, return generic error messages to users, validate input and remove CR/LF characters from values before logging.</p>
+<p><strong>Testing focus:</strong> Submit input containing CR/LF characters and trigger an error. Verify that log entries are sanitized and internal exception details are not returned to the user.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/ulAJNZxUjNQ" title="Flaw 4 demo" allowfullscreen loading="lazy"></iframe>
+</div>
+</article>
+<article class="card">
+<h3>Flaw 5 — SQL Injection in Grade Analytics</h3>
+<p><strong>Vulnerability:</strong> Concatenating untrusted request parameters into an SQL query may allow an attacker to modify the intended query.</p>
+<p><strong>Security improvement:</strong> Validate the course ID and use a PreparedStatement with parameter binding instead of directly concatenating user input into SQL statements.</p>
+<p><strong>Testing focus:</strong> Submit SQL injection input through the course ID field and verify that the secure implementation treats it as data rather than executable SQL.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/hgqWAzKqtJ4" title="Flaw 5 demo" allowfullscreen loading="lazy"></iframe>
+</div>
+</article>
+<article class="card">
+<h3>Flaw 6 — Hardcoded Database Password</h3>
+<p><strong>Vulnerability:</strong> Database credentials stored directly in Java source code can be exposed to anyone who can access the source files.</p>
+<p><strong>Security improvement:</strong> Remove hardcoded credentials and retrieve database connection details from environment variables. Apply the principle of least privilege to the database account.</p>
+<p><strong>Testing focus:</strong> Inspect the vulnerable and secure source code, then execute both database connection implementations to verify the connection behaviour.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/EHwuf8jWa2A" title="Flaw 6 demo" allowfullscreen loading="lazy"></iframe>
+</div>
+</article>
+</div>
+</section>
 
-  <article class="card">
-    <h3>Project 1 — [NAMA PROJEK]</h3>
-    <p><strong>Problem:</strong> [Problem statement]</p>
-    <div class="video-wrap">
-      <iframe src="https://www.youtube.com/embed/PROJECT1_VIDEO" title="Project 1 demo" allowfullscreen loading="lazy"></iframe>
-    </div>
-    <p><em>[Reflection]</em></p>
-    <a class="btn" href="https://github.com/LINK_REPO_1" target="_blank" rel="noopener">View on GitHub</a>
-  </article>
+<section id="testing">
+<h2>Security Test Cases &amp; Results</h2>
+<p class="small">The following test cases document the testing performed or the expected behaviour of the vulnerable and secure implementations. Results and statuses are shown according to the information provided by the project team.</p>
 
-  <article class="card">
-    <h3>Project 2 — EduCampus</h3>
-    <p><strong>Problem:</strong> Aplikasi pengurusan kampus yang terdedah kepada kelemahan keselamatan pada log masuk, penyimpanan data, dan pangkalan data yang perlu dikenal pasti dan dibaiki.</p>
-    <div class="video-wrap">
-      <iframe src="https://www.youtube.com/embed/PROJECT2_VIDEO" title="Project 2 demo" allowfullscreen loading="lazy"></iframe>
-    </div>
-    <p><em>[Reflection]</em></p>
-    <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">View on GitHub</a>
-  </article>
+<div class="card">
+<h3>Flaw 1 — Stored Cross-Site Scripting (XSS)</h3>
+<table>
+<thead><tr><th>Test ID</th><th>Test Case / Input</th><th>Vulnerable Result</th><th>Secure Result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>TC1-01</td><td>Normal Input</td><td>Comment is saved and displayed successfully.</td><td>Comment is saved and displayed successfully.</td><td><span class="tag">PASSED</span></td></tr>
+<tr><td>TC1-02</td><td>Basic XSS Payload<br><code>&lt;script&gt;alert('Hacked')&lt;/script&gt;</code></td><td>The browser executes the script and a pop-up alert appears.</td><td>The script is displayed as plain text. The pop-up is blocked.</td><td><span class="tag">FIXED</span></td></tr>
+<tr><td>TC1-03</td><td>Image Tag XSS Payload<br><code>&lt;img src=x onerror=alert('XSS')&gt;</code></td><td>The browser attempts to load a broken image and executes the script on error.</td><td>The payload is encoded and displayed as harmless plain text.</td><td><span class="tag">FIXED</span></td></tr>
+</tbody>
+</table>
+</div>
 
-  <h3 style="margin:1.5rem 0 1rem;color:var(--primary);">Vulnerability Cases</h3>
-  <div class="grid">
+<div class="card">
+<h3>Flaw 2 — Session Fixation &amp; No Timeouts</h3>
+<table>
+<thead><tr><th>Test ID</th><th>Test Case</th><th>Vulnerable Result</th><th>Secure Result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>TC2-01</td><td>Session Fixation</td><td>The vulnerable code accepts the URL parameter <code>?sessionid=ATTACKER123</code> without changing the session ID upon login.</td><td>The secure code invalidates the old ID and generates a new random UUID after login.</td><td><span class="tag">FIXED</span></td></tr>
+<tr><td>TC2-02</td><td>Session Timeout</td><td>The session remains active indefinitely without expiring.</td><td>The session automatically expires after 15 minutes of inactivity.</td><td><span class="tag">FIXED</span></td></tr>
+</tbody>
+</table>
+</div>
 
-    <article class="card">
-      <h3>Case 1 — Login Test</h3>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/PGBH4Xvks_0" title="Case 1 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection]</em></p>
-      <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">Live Code</a>
-    </article>
+<div class="card">
+<h3>Flaw 3 — File Upload &amp; Path Traversal</h3>
+<table>
+<thead><tr><th>Test ID</th><th>Test Case</th><th>Vulnerable Result</th><th>Secure Result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>TC3-01</td><td>Malicious File Upload</td><td>The vulnerable code successfully uploads the <code>hack.jsp</code> file without restrictions.</td><td>The secure code blocks the file and returns <code>ERROR 400: Invalid file type!</code></td><td><span class="tag">FIXED</span></td></tr>
+<tr><td>TC3-02</td><td>Legitimate File Upload</td><td>The vulnerable code saves the image using its original filename, which may allow file overwriting.</td><td>The secure code accepts the file, sanitizes the filename and renames it using a random UUID.</td><td><span class="tag">FIXED</span></td></tr>
+</tbody>
+</table>
+</div>
 
-    <article class="card">
-      <h3>Case 2 — Data 1</h3>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/E9woiav4xrQ" title="Case 2 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection]</em></p>
-      <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">Live Code</a>
-    </article>
+<div class="card">
+<h3>Flaw 4 — Stack Trace Information Leakage &amp; Log Forging</h3>
+<table>
+<thead><tr><th>Test ID</th><th>Test Case</th><th>Expected Vulnerable Result</th><th>Expected Secure Result</th></tr></thead>
+<tbody>
+<tr><td>TC4-01</td><td>Valid student ID and grade</td><td>Grade updated successfully.</td><td>Grade updated successfully.</td></tr>
+<tr><td>TC4-02</td><td>Invalid grade data type</td><td>Java stack trace is exposed.</td><td>Generic error message is displayed.</td></tr>
+<tr><td>TC4-03</td><td>Log forging input</td><td>Unsanitized input may manipulate log entries.</td><td>Invalid input is rejected.</td></tr>
+<tr><td>TC4-04</td><td>Grade outside permitted range</td><td>Invalid grade may be accepted.</td><td>Invalid grade is rejected.</td></tr>
+<tr><td>TC4-05</td><td>Server log inspection</td><td>Unsanitized log entries may be present.</td><td>Log entries are safe and sanitized.</td></tr>
+</tbody>
+</table>
+<p class="small">The table records the expected results supplied for this flaw. Add the observed actual results and pass/fail status after completing each test.</p>
+</div>
 
-    <article class="card">
-      <h3>Case 3 — Data 2</h3>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/Oj-awAI72Ew" title="Case 3 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection]</em></p>
-      <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">Live Code</a>
-    </article>
+<div class="card">
+<h3>Flaw 5 — SQL Injection in Grade Analytics</h3>
+<table>
+<thead><tr><th>Test ID</th><th>Test Case</th><th>Expected Vulnerable Result</th><th>Expected Secure Result</th></tr></thead>
+<tbody>
+<tr><td>TC5-01</td><td>Valid course ID</td><td>Requested course records are displayed.</td><td>Requested course records are displayed.</td></tr>
+<tr><td>TC5-02</td><td>SQL injection input</td><td>Potential unauthorized data disclosure.</td><td>SQL injection is prevented.</td></tr>
+<tr><td>TC5-03</td><td>Invalid course ID format</td><td>Potential database error.</td><td>Invalid input is rejected.</td></tr>
+<tr><td>TC5-04</td><td>Non-existent course ID</td><td>No records are found.</td><td>No records are found.</td></tr>
+</tbody>
+</table>
+<p class="small">The table records the expected results supplied for this flaw. Add the observed actual results and pass/fail status after completing each test.</p>
+</div>
 
-    <article class="card">
-      <h3>Case 4 — SQL Injection</h3>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/ulAJNZxUjNQ" title="Case 4 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection]</em></p>
-      <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">Live Code</a>
-    </article>
+<div class="card">
+<h3>Flaw 6 — Hardcoded Database Password</h3>
+<table>
+<tbody>
+<tr><th>Test Case ID</th><td>TC06</td></tr>
+<tr><th>Test Case Name</th><td>Database Credential Exposure</td></tr>
+<tr><th>Objective</th><td>To verify that database credentials are securely stored and not exposed in the Java source code.</td></tr>
+<tr><th>Test Input</th><td>Execute the vulnerable and secure database connection implementations.</td></tr>
+<tr><th>Expected Result (Vulnerable)</th><td>Database username and password are visible directly in the Java source code.</td></tr>
+<tr><th>Expected Result (Secure)</th><td>Database credentials are retrieved using environment variables instead of being hardcoded in the source code.</td></tr>
+<tr><th>Actual Result</th><td>The vulnerable version exposes database credentials, while the secure version retrieves credentials from environment variables.</td></tr>
+<tr><th>Status</th><td><span class="tag">PASS</span></td></tr>
+</tbody>
+</table>
+<h4>Testing Evidence</h4>
+<ul>
+<li><strong>Vulnerable Version:</strong> Database credentials are directly declared in the Java source code.</li>
+<li><strong>Secure Version:</strong> Database credentials are retrieved using <code>System.getenv()</code>.</li>
+<li><strong>Connection Test:</strong> Both implementations are executed to verify their connection to the MySQL database.</li>
+</ul>
+<p><strong>Expected Outcome:</strong> The secure implementation connects successfully to the MySQL database without exposing credentials directly in the source code.</p>
+<div class="note">Do not publish actual database passwords in screenshots or the e-Portfolio.</div>
+</div>
+</section>
 
-    <article class="card">
-      <h3>Case 5 — [TAJUK]</h3>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/VIDEO_ID_5" title="Case 5 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection]</em></p>
-      <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">Live Code</a>
-    </article>
-
-    <article class="card">
-      <h3>Case 6 — [TAJUK]</h3>
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/EHwuf8jWa2A" title="Case 6 demo" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <p><em>[Reflection]</em></p>
-      <a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">Live Code</a>
-    </article>
-
-  </div>
+<section id="sast">
+<h2>Static Application Security Testing (SAST)</h2>
+<div class="card">
+<h3>Tool Used: Semgrep</h3>
+<p>Semgrep was used to perform static code analysis on the project source files. Static analysis examines source code for patterns associated with potential security weaknesses without executing the application.</p>
+<table>
+<tbody>
+<tr><th>Files scanned</th><td>19</td></tr>
+<tr><th>Rules applied</th><td>182</td></tr>
+<tr><th>Findings reported</th><td>17</td></tr>
+</tbody>
+</table>
+<h3>Finding Summary</h3>
+<table>
+<thead><tr><th>Finding Category</th><th>Number of Findings</th></tr></thead>
+<tbody>
+<tr><td>XSS-related warnings</td><td>10</td></tr>
+<tr><td>Django CSRF-related warnings</td><td>4</td></tr>
+<tr><td>SQL Injection warnings</td><td>2</td></tr>
+<tr><td>CRLF Log Injection warning</td><td>1</td></tr>
+<tr><th>Total</th><th>17</th></tr>
+</tbody>
+</table>
+<h3>False Positive Analysis &amp; Manual Review</h3>
+<ul>
+<li><strong>Django CSRF warnings:</strong> These warnings were generated by Django-specific rules on HTML forms in a Java Servlet project. The framework mismatch indicates that the findings require manual verification and should not automatically be treated as confirmed vulnerabilities.</li>
+<li><strong>XSS-related warnings:</strong> Some findings on direct response-writing statements require review of the response content type and how the output is handled by the browser. A warning should not be dismissed without checking the relevant code.</li>
+<li><strong>SQL Injection:</strong> The findings in the vulnerable Grade Analytics implementation correspond to untrusted course ID input being concatenated into an SQL query. The two rule findings relate to the same underlying vulnerable query sink.</li>
+<li><strong>CRLF Log Injection:</strong> The vulnerable implementation logs untrusted student ID input without sanitizing CR/LF characters. The secure implementation applies input validation and log sanitization.</li>
+</ul>
+<div class="note">Semgrep findings indicate potential issues and must be reviewed manually. The absence of a Semgrep finding does not prove that a component is free from vulnerabilities. Some project weaknesses may require manual code review and functional testing.</div>
+<p class="small placeholder">Add screenshots of the Semgrep terminal summary, relevant findings and source-code review as testing evidence.</p>
+</div>
 </section>
 
 <section id="reflection">
-  <h2>Reflection &amp; Learning Journey</h2>
-  <div class="card">
-    <p>[Tulis 3-4 ayat reflection korang di sini. Contoh: Melalui projek ini, kami mempelajari cara mengenal pasti dan membaiki kelemahan keselamatan dalam aplikasi Android. Kami juga belajar kepentingan input validation dan secure storage. Kerjasama pasukan menjadi kunci kejayaan projek ini.]</p>
-  </div>
+<h2>Reflection &amp; Learning Journey</h2>
+<div class="card">
+<p>Through this project, we learned how insecure coding practices can affect the confidentiality, integrity and availability of a web application. We gained practical experience in identifying vulnerabilities, analysing vulnerable code and applying secure coding techniques to improve the application.</p>
+<p>We also learned to compare vulnerable and secure implementations through test cases and to use Semgrep as a static analysis tool. Reviewing SAST findings helped us understand that automated tools may report potential issues that require manual verification. Team collaboration and the use of GitHub also helped us organise source code and coordinate project work.</p>
+</div>
 </section>
 
 <section id="skills">
-  <h2>Skills &amp; Tech Stack</h2>
-  <div class="skills">
-    <span class="skill-tag">SQL Injection</span>
-    <span class="skill-tag">Python</span>
-    <span class="skill-tag">Jetpack Compose</span>
-    <span class="skill-tag">Room</span>
-    <span class="skill-tag">Retrofit</span>
-    <span class="skill-tag">Firebase</span>
-    <span class="skill-tag">ML Kit</span>
-    <span class="skill-tag">CameraX</span>
-  </div>
+<h2>Skills &amp; Tech Stack</h2>
+<div class="card">
+<h3>Technical Skills</h3>
+<div>
+<span class="tag">Secure Coding</span><span class="tag">Java</span><span class="tag">Java Servlets</span>
+<span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">Apache Tomcat</span>
+<span class="tag">XAMPP</span><span class="tag">Input Validation</span><span class="tag">PreparedStatement</span>
+<span class="tag">Session Management</span><span class="tag">File Upload Validation</span>
+<span class="tag">Output Encoding</span><span class="tag">Semgrep SAST</span><span class="tag">GitHub</span>
+</div>
+<h3 style="margin-top:18px">Tools and Environment</h3>
+<ul>
+<li><strong>Apache Tomcat:</strong> Runs the Java Servlet web application.</li>
+<li><strong>XAMPP / MySQL:</strong> Provides the MySQL database service used by the application.</li>
+<li><strong>Semgrep:</strong> Performs static source code analysis.</li>
+<li><strong>GitHub:</strong> Stores and manages the project source code and documentation.</li>
+</ul>
+</div>
 </section>
 
 <section id="resources">
-  <h2>Resources &amp; Acknowledgements</h2>
-  <div class="card">
-    <p><strong>APIs / Libraries used:</strong> [Senaraikan]</p>
-    <p style="margin-top:0.5rem;"><strong>AI Assistance:</strong> Kod HTML template dijana dengan bantuan AI (ChatGPT/Claude), kemudian disemak dan disesuaikan oleh pasukan.</p>
-  </div>
+<h2>Resources &amp; Acknowledgements</h2>
+<div class="card">
+<h3>References</h3>
+<ul>
+<li>MITRE. (n.d.). <em>CWE-384: Session fixation</em>. Common Weakness Enumeration. <a href="https://cwe.mitre.org/data/definitions/384.html" target="_blank" rel="noopener">https://cwe.mitre.org/data/definitions/384.html</a></li>
+<li>MITRE. (2026, October 28). <em>CWE-22: Improper limitation of a pathname to a restricted directory</em>. Common Weakness Enumeration. <a href="https://cwe.mitre.org/data/definitions/22.html" target="_blank" rel="noopener">https://cwe.mitre.org/data/definitions/22.html</a></li>
+<li>OWASP Foundation. (n.d.). <em>Path traversal</em>. <a href="https://community.owasp.org/attacks/Path_Traversal" target="_blank" rel="noopener">https://community.owasp.org/attacks/Path_Traversal</a></li>
+<li>OWASP Foundation. (n.d.). <em>Unrestricted file upload</em>. <a href="https://community.owasp.org/vulnerabilities/Unrestricted_File_Upload" target="_blank" rel="noopener">https://community.owasp.org/vulnerabilities/Unrestricted_File_Upload</a></li>
+<li><em>SAAD sample assignment for SAAD (System Analysis and Design)</em>. (n.d.). Studocu. <a href="https://www.studocu.com/my/document/asia-pacific-university-of-technology-and-innovation/system-development-methods/saad-sample-assignment-for-saad-system-analysis-and-design/28472247" target="_blank" rel="noopener">View source</a> <span class="small">(Retain only if this source is relevant and approved for use.)</span></li>
+</ul>
+<h3 style="margin-top:20px">AI Assistance</h3>
+<p>AI assistance was used to support selected tasks such as brainstorming, improving explanations and reviewing wording. All generated suggestions and project content were reviewed and adapted by the team. The team remains responsible for the submitted code, testing and documentation.</p>
+<h3 style="margin-top:20px">Project Links</h3>
+<p><strong>GitHub Repository:</strong> <a href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">https://github.com/ainsya08/TTTN3133-EduCampus.git</a></p>
+<p><strong>Project Demonstration:</strong> The project is demonstrated through the embedded YouTube demos provided under the relevant vulnerability sections.</p>
+<p style="margin-top:12px;"><a class="btn" href="https://github.com/ainsya08/TTTN3133-EduCampus.git" target="_blank" rel="noopener">View on GitHub</a></p>
+</div>
 </section>
 
 <footer>
-  <p>© 2025 Secure Programming e-Portfolio • UKM</p>
+<p>EduCampus Secure Programming e-Portfolio | TTTN3133 Secure Programming | UKM</p>
 </footer>
-
 </body>
 </html>
